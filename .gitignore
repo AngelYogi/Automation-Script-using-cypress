@@ -5,3 +5,6 @@ __pycache__/
 reports/
 htmlcov/
 .env
+
+reports/
+api-report.html
