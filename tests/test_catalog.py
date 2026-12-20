@@ -1,6 +1,5 @@
 import pytest
-
-
+"""
 @pytest.mark.catalog
 def test_get_all_products_returns_product_list(api):
     response = api.get("/productsList")
@@ -13,7 +12,24 @@ def test_get_all_products_returns_product_list(api):
 
     first_product = payload["products"][0]
     for field in ("id", "name", "price", "brand", "category"):
-        assert field in first_product
+        assert field in first_product 
+"""
+
+
+@pytest.mark.catalog
+def test_get_all_products(api_logger):
+    response = api_logger( "GET", "/productsList")
+    
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["responseCode"] == 200
+    assert isinstance(payload["products"], list)
+    assert len(payload["products"]) > 0
+    assert payload["products"], "products list should not be empty"
+    
+    first_product = payload["products"][0]
+    for field in ("id", "name", "price", "brand", "category"):
+        assert field in first_product 
 
 
 @pytest.mark.catalog
