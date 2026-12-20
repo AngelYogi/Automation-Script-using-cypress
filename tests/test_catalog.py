@@ -1,4 +1,6 @@
 import pytest
+
+#python saves the response as dictionary and then later provides it in json form 
 """
 @pytest.mark.catalog
 def test_get_all_products_returns_product_list(api):
@@ -21,10 +23,10 @@ def test_get_all_products(api_logger):
     response = api_logger( "GET", "/productsList")
     
     assert response.status_code == 200
-    payload = response.json()
+    payload = response.json()                   #Parses the JSON response body into a Python dict and assigns it to payload.
     assert payload["responseCode"] == 200
     assert isinstance(payload["products"], list)
-    assert len(payload["products"]) > 0
+    assert len(payload["products"]) > 1
     assert payload["products"], "products list should not be empty"
     
     first_product = payload["products"][0]
