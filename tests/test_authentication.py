@@ -9,6 +9,15 @@ def test_verify_login_without_email_returns_400(api):
     payload = response.json()
     assert payload["responseCode"] == 400
     assert "email" in payload["message"].lower()
+    
+@pytest.mark.authentication
+def test_verify_login(api_logger):
+    response = api_logger("POST", "/verifyLogin", data={"email": " example@gmail.com", "password": " Test@123"})
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["responseCode"] == 200
+    assert "User exists!" in payload["message"]   #asserting the success message if the given message is not provided then an error is caused
+    
 
 
 @pytest.mark.authentication
