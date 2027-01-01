@@ -25,6 +25,8 @@ context('Navigation', () => {
     // clicking forward
     cy.go(1)
     cy.location('pathname').should('include', 'navigation')
+
+    cy.wait(2000)
   })
 
   it('cy.reload() - reload the page', () => {
@@ -33,6 +35,8 @@ context('Navigation', () => {
 
     // reload the page without using the cache
     cy.reload(true)
+
+    cy.wait(2000)
   })
 
   it('cy.visit() - visit a remote url', () => {

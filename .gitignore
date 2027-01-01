@@ -8,3 +8,4 @@ htmlcov/
 
 reports/
 api-report.html
+cypress/screenshots/
